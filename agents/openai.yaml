@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Article Writer"
+  short_description: "Research, draft, review, and route technical articles"
+  default_prompt: "Use $technical-article-writer to research a topic and produce a reviewed Chinese technical article package."

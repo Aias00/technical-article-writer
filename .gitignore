@@ -1,0 +1,13 @@
+# User-generated and local-only material
+content/
+output/
+dist/
+local/
+.env
+.env.*
+!.env.example
+*.local.*
+_user_meta.json
+.DS_Store
+__pycache__/
+.venv/
