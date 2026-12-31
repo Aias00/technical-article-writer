@@ -1,6 +1,6 @@
 ---
 name: technical-article-writer
-description: Research and write reviewed Chinese technical articles from topics, URLs, GitHub repositories, news or supplied material. For a new repository link, default to a clear project overview covering its purpose, main capabilities, organization and use cases. Use for drafting, revision, article packaging or an explicit publisher handoff.
+description: Research and write reviewed Chinese technical articles from topics, URLs, GitHub repositories, news or supplied material. For a new repository link, default to a clear project overview covering its purpose, practical capabilities, user workflows and outcomes. Use for drafting, revision, article packaging or an explicit publisher handoff.
 allowed-tools: Read,Write,Edit,Glob,Grep,Bash,WebSearch,WebFetch
 ---
 
@@ -46,8 +46,9 @@ Determine the subject, audience, article type, target platform, and mode. Make
 conservative assumptions when they do not materially change the result.
 
 用户给出一个新的仓库链接并要求“读这个、写文章、介绍、发布”时，默认写直观的
-仓库整体介绍。文章只回答几件事：这个项目是做什么的，仓库里有哪些主要部分，
-这些部分怎样配合，怎样开始使用。只有用户明确要求特定功能、机制、源码路径、
+项目整体介绍。文章只回答几件事：它解决什么实际问题，用户能用它做什么，
+典型使用过程和结果是什么，怎样开始使用。“介绍仓库”默认指介绍项目的功能与
+用途，不等于展示源码目录、提交记录和工程统计。只有用户明确要求特定功能、机制、源码路径、
 故障或实操教程时，才按该专题收窄。仅收到仓库链接时可直接按此默认执行。
 
 ### 起标题：核心用途在先，吸引力围绕它展开
@@ -82,8 +83,10 @@ UC 式语气可以增强表达，但不能改变中心。选择标题时按“�
 - 标题承诺的范围，哪些相邻话题留在研究笔记。
 
 这些信息通常可由请求与材料确定。只有选题方向会明显改变交付时才集中询问。
-仓库概述按“项目定位—主要目录或组件—核心流程—上手入口—限制”组织内容。
-各部分先讲它是什么和负责什么，再补必要的技术细节。不要把单个功能、一次提交
+项目介绍按实际问题、主要用途、使用场景与结果、上手方式选择内容和顺序。
+例如从一次输入怎样得到用户想要的结果展开，节标题用功能或场景命名，避免沿
+源码目录逐层讲解。不要求每篇都有固定章节，内容讲清即可自然结束。
+不要把单个功能、一次提交
 或一个测试案例写成整篇仓库介绍。专题文章再根据证据收束到具体问题。版本说明、
 多方案比较或完整盘点按用户范围组织，标题和结构随内容变化，避免给彼此独立的
 改动编造共同因果。
@@ -107,7 +110,9 @@ Save evidence before drafting. Keep exact URLs and retrieval timestamps. Separat
 statements, observed facts, and interpretation.
 
 围绕核心问题找证据。把完整命令输出、仓库规模、测试流水和旁支发现留在
-`raw.md`，正文采用能帮助解释机制或支持判断的材料。一次最小验证足以支持
+`raw.md`，正文采用能帮助读者理解用途、操作或结果的材料。提交锚点、分支、
+采集日期、package.json 版本、文件/代码行/测试数量、目录树默认只记在 raw.md
+或 meta.json，不在导语、主体或结尾例行展示。一次最小验证足以支持
 核心论断时结束研究；用户要求审计、评测或完整复现时再按其范围展开。
 
 ### 3. Create the standard package
@@ -135,8 +140,11 @@ the article type instead of forcing every article into the same template.
 直接帮助读者回答核心问题。仓库概述保留代表性的主要能力及其关系，专题文章
 移走与具体问题无关的材料。局部功能和代码示例用于解释项目的代表性特点，详略
 服从文章类型，避免一个示例占据全篇而遗漏其他主要组成。
-开篇先解释对象和实际问题，将完整提交哈希、文件数量与验证清单放到资料记录或
-必要的文末说明。语气和组织方式参考 [修改示例](references/editorial-examples.md)。
+开篇直接说项目用途和能帮用户完成什么。研究过程、提交哈希、文件数量和验证
+清单留在资料记录，不挪到文末继续展示。版本、路径、技术组件仅在会改变安装、
+兼容性、使用方式或结果理解时出现，并紧邻说明具体影响。用户明确要求源码导读、
+架构拆解、版本比较或故障复现时，再按主题展示相关细节。
+语气和组织方式参考 [修改示例](references/editorial-examples.md)。
 
 Select the qualities needed to deliver the article's promise:
 
@@ -154,15 +162,17 @@ title/body alignment, teaching sequence, commands, limitations, and language.
 
 按主题与结构、事实与解释、自然中文、格式与交接的顺序处理。先解决跑题、材料
 拼接和关键含义不清，再润色句子。审稿记录写实际问题、位置、改法和复查结果。
-仓库介绍的硬门槛是直观：开头一句话说清项目定位，正文按主要目录或组件展开，
-每节说明“它负责什么”，结尾给出最短上手路径。不要用作者的研究过程、复杂的
+项目介绍的标准是直观：读者能说清它解决什么问题、能做什么、使用后得到什么。
+正文按用途和场景展开；只有帮助完成具体操作的路径才进入操作说明。
+删除对理解和使用没有影响的工程统计，不用“仓库里有哪些目录”充当主要内容。
+不要用作者的研究过程、复杂的
 机制推导或固定的“适合谁/验证范围”段落代替仓库内容本身。
 星数、测试通过数量、禁词零命中和格式完整分别作为对应检查结果，`ready` 还需
 标题承诺兑现、主线连贯、普通技术读者能读懂。修改完成后以不熟悉研究过程的读者
 身份重新通读，确认每个代词、术语和段落转折都有可见依据。
 
 发布前先检查文章类型与请求是否一致。仓库概述应让首次接触项目的读者说清
-项目定位、主要能力、整体组成、典型场景、上手入口和当前限制。教程再检查
+项目定位、主要能力、典型使用过程、结果、上手入口和相关限制。教程再检查
 关键操作与结果是否交付，专题再检查核心机制是否讲透。将检查对应到具体段落，
 依照原请求补足缺口。独立审阅同样先核对请求覆盖，再评估事实与表达。
 

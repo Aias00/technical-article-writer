@@ -8,10 +8,13 @@ materially improve correctness.
 Read the README, relevant docs, release notes, package metadata, license, and the
 implementation files needed to support technical claims.
 
-对新仓库链接的默认介绍，先建立整体认识。核对 README 的定位与主要能力、
-核心目录职责、代表性示例、使用入口、维护状态和平台条件，再决定哪些实现文件
-值得深入。每个主要组成至少有官方出处。局部源码阅读按解释需求展开，保留对
-其他主要能力的覆盖；用户明确指定单项机制时按其主题收束研究。
+对新仓库链接的默认介绍，先从 README、使用文档和代表性示例了解项目解决的
+问题、主要功能、实际输入输出与使用入口。仅在核实某项能力所需时深入实现，
+不为凑文章篇幅统计文件、代码行、目录层级或测试数量。
+
+来源 URL、检索日期、提交锚点和版本范围保存在 raw.md 或 meta.json，供追溯使用，
+不要直接变成导语和结尾。源码阅读是取证方式，正文结构按读者使用项目的过程
+组织。用户明确要求源码导读、架构拆解或版本比较时，按对应主题扩大研究范围。
 
 - Treat roadmap items as plans until code or releases confirm them.
 - Do not infer maturity from popularity metrics.
